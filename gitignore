@@ -1,0 +1,12 @@
+.env
+*.pt
+*.pth
+*.safetensors
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+gradcam/
+logs/
+results/
+*.csv
+.DS_Store
