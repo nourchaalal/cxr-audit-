@@ -23,6 +23,20 @@ Experimental academic prototype (M1 SDIA, Université Constantine 2). **Not a me
 3. The MCP servers (`vision_server.py`, `text_server.py`, `resources_server.py`) are written by the notebook to `/kaggle/working`.
 4. Paths are Kaggle-specific (`/kaggle/input`, `/kaggle/working`); change them to run locally.
 
+## Run the interface (Gradio demo)
+The interface lives in the notebook (sections 9 and 10) and needs a GPU session, because it uses Qwen and the CNNs.
+1. Run every cell in order up to and including **section 8** (data, CNNs, Qwen, agents). If the "check whether `agent_generate` exists" cell fails, skip it and run the cell that defines `agent_generate`, then continue.
+2. Run **section 9 (Start the MCP Hub)**. It starts the three MCP servers and warms up the tools. Wait for `hub ready` before going on.
+3. Run **section 10**, the last Gradio cells. The last cell prints a `Local URL` and a `PUBLIC URL` (`share=True`); open the public link in your browser.
+4. In the app:
+   - **Patient evidence panel:** upload a frontal chest X-ray (or pick a sample), enter Findings and Impression, optionally tick the Grad-CAM option, then click **Analyse**.
+   - **Evidence review panel:** verdict, image and report evidence, scores, Grad-CAM heatmap.
+   - **Agent technical audit trail** and **Structured result** tabs: tool calls, blocked calls, timings and raw JSON.
+   - Use the example buttons for a matching case and a mismatch case, and the clear button to reset.
+5. Keep the notebook session running while you use the app. The public link stops working when the session ends.
+
+Demo tip: for matching cases use the image and report from the same record; for a mismatch, say clearly that they come from different records.
+
 ## Evaluation (Indiana University / Open-I)
 Labels are **weak labels** built from report text and MeSH tags, not new expert annotation. Validation: 89 images; test: 135 images, scored once with thresholds frozen on validation. Section 7b of the notebook reports AUC, ECE and selective accuracy with 95% bootstrap CIs, calibration fitted on validation only, and a deterministic (no-LLM) baseline. Run it to get the numbers; they are not copied here on purpose.
 
